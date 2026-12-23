@@ -47,80 +47,6 @@ function edit(e, d, isNew) {
       )}</select></label></div><label class="f">Repeats<select name="rep">${o('', 'Never', !r)}${o('day', 'Every day', r?.f === 'day')}${o('wd', 'Weekdays', wd?.length === 5)}${wd && wd.length !== 5 ? o('keep', 'On ' + wd.map((x) => cap(DN[x])).join(', '), 1) : ''}${o('week', 'Every week', r?.f === 'week' && !wd)}${o('month', 'Every month', r?.f === 'month')}${o('year', 'Every year', r?.f === 'year')}</select></label><label class="row" style="min-height:44px"><input type="checkbox" name="fixed" ${e.fixed ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--acc)">Fixed time, never shift it</label><button class="btn a">Save</button>${isNew ? '' : `<div class="row wrap"><button type="button" class="btn q g" data-a="tomorrow" data-id="${e.id}" data-d="${d}">Move to next day</button><button type="button" class="btn q g" data-a="del" data-id="${e.id}" data-d="${d}">${r ? 'Remove this one' : 'Remove'}</button>${r ? `<button type="button" class="btn q g" data-a="delall" data-id="${e.id}">Remove all</button>` : ''}</div>`}</form>`,
   );
 }
-function coach(id) {
-  const c = C.find((c) => c.id === id),
-    h = S.chats[id] || [];
-  open(
-    `<div class="st"><div class="row"><span class="av" style="--c:${COL[id]};margin:0">${ic(c.icon)}</span><div class="g"><h2 id="dt">${c.name}</h2><small>Built-in replies, not a live AI</small></div><button class="ib" data-a="close" aria-label="Close">${ic('x')}</button></div><div class="msg">Hi${S.name ? ' ' + esc(S.name) : ''}. What would help today?</div>${h.map((m, i) => `<div class="msg ${m.u ? 'u' : ''}">${esc(m.t)}</div>${!m.u && i === h.length - 1 ? `<button class="mut row" data-a="hear" data-t="${esc(m.t)}">${ic('volume-2')}Hear it</button>` : ''}${m.q != null && !m.ok && i === h.length - 1 ? `<div class="row"><button class="btn a" data-a="yes" data-id="${id}">Yes, do it</button><button class="btn q" data-a="no" data-id="${id}">Not now</button></div>` : ''}`).join('')}<div class="scroll">${c.q.map((q, i) => `<button class="chip" data-a="askc" data-id="${id}" data-k="${i}">${q[0]}</button>`).join('')}</div><form class="say" data-f="chat" data-id="${id}" style="margin:0;box-shadow:inset 0 0 0 1.5px var(--line)"><input id="chat" aria-label="Message" placeholder="Write a message" autocomplete="off"><button class="ib go" aria-label="Send">${ic('arrow-up')}</button></form></div>`,
-  );
-  dlg.scrollTop = dlg.scrollHeight;
-}
-function chat(id, text, i) {
-  const c = C.find((c) => c.id === id);
-  if (i == null) i = c.q.findIndex((q) => new RegExp(q[1], 'i').test(text));
-  const h = (S.chats[id] = (S.chats[id] || []).slice(-20));
-  h.push({ u: 1, t: text });
-  h.push(
-    i >= 0
-      ? { t: c.q[i][2](), q: i }
-      : { t: `I can help with these: ${c.q.map((q) => q[0].toLowerCase()).join(', ')}. Tap one below.` },
-  );
-  store.save();
-  coach(id);
-  if (S.voice.read) speakText(h[h.length - 1].t);
-}
-function accept(id) {
-  const c = C.find((c) => c.id === id),
-    h = S.chats[id],
-    m = h[h.length - 1],
-    q = c.q[m.q],
-    A = q[3];
-  if (A === 'breathe') {
-    m.ok = 1;
-    return breathe();
-  }
-  act(() => {
-    m.ok = 1;
-    if (A === 'light') {
-      S.mood[today()] = 0;
-      const n = lighten();
-      h.push({ t: 'Done. Today is lighter.' });
-      return n ? `${n} set aside` : 'Lighter day is on';
-    }
-    if (A === 'plan') {
-      const s = mon(add(today(), 7));
-      for (let w = 0; w < 4; w++)
-        for (const k of [0, 2, 4]) {
-          const d = add(s, w * 7 + k);
-          S.events.push(
-            ev(`Workout, week ${w + 1}`, d, slot(d, 15 + w * 3, '17:30'), 12 + w * 3, 'sport', {
-              wo: k === 2 ? 'core' : 'full',
-              lv: w,
-            }),
-          );
-        }
-      h.push({ t: 'Twelve workouts are in your calendar, starting next Monday.' });
-      return '12 workouts added';
-    }
-    const L = A.map(([t, o, tm, dur, k, x]) => {
-      const d = add(today(), o),
-        e = ev(t, d, slot(d, dur, tm), dur, k, JSON.parse(JSON.stringify(x || {})));
-      S.events.push(e);
-      return e;
-    });
-    (q[4] || []).forEach((t) => S.lists[0].items.unshift({ id: uid(), t, done: false }));
-    h.push({
-      t:
-        'Added: ' +
-        L.map((e) => `${e.title}, ${e.date === today() ? 'today' : fmt(e.date, { weekday: 'short' })} ${e.time}`).join(
-          '; ',
-        ) +
-        (q[4] ? '. Ingredients are on Groceries.' : '.'),
-    });
-    return `${plural(L.length, 'thing')} added`;
-  });
-  coach(id);
-}
 function workout(e) {
   const [n, mv] = WO[e.wo] || WO.full,
     sec = 25 + (e.lv || 0) * 10,
@@ -236,7 +162,7 @@ function quiz() {
       )
       .join(
         '',
-      )}</div></fieldset><div class="two"><label class="f">I wake up at<input type="time" name="wake" value="07:30" required></label><label class="f">Bed by<input type="time" name="bed" value="22:30" required></label></div><label class="f">One goal for ${planYear()}<input name="goal" placeholder="Run my first 10k" autocomplete="off"></label><button class="btn a">Make my planner</button><button type="button" class="btn q" data-a="sample">Look around with sample data</button></form>`,
+      )}</div></fieldset><div class="two"><label class="f">I wake up at<input type="time" name="wake" value="07:30" required></label><label class="f">Bed by<input type="time" name="bed" value="22:30" required></label></div><label class="f">One goal for ${planYear()}<input name="goal" placeholder="Run my first 10k" autocomplete="off"></label><button class="btn a">Make my planner</button><button type="button" class="btn q" data-a="sample">Look around with sample data</button>${typeof FIREBASE === 'object' && FIREBASE.apiKey ? '<button type="button" class="btn q" data-a="signin">I have a plan: sign in with Google</button>' : ''}</form>`,
   );
   dlg.dataset.lock = 1;
   dlg.setAttribute('closedby', 'none');

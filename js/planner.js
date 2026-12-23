@@ -64,7 +64,6 @@ const blank = () => ({
     { id: 'ide', name: 'Ideas', items: [] },
   ],
   cycle: { on: false, start: '', len: 28 },
-  chats: {},
   seen: {},
   challenges: [],
 });
@@ -177,7 +176,7 @@ function demo() {
   return s;
 }
 let S,
-  ui = { tab: 'today', day: today(), cal: 'month', say: '', list: 'gro', goalTab: 'goals' },
+  ui = { tab: 'today', day: today(), cal: 'month', say: '', list: 'gro', goalTab: 'goals', tipcat: 'day', tipq: '' },
   prev = null,
   tmr;
 const store = {
@@ -188,7 +187,9 @@ const store = {
       return null;
     }
   },
-  save() {
+  /* fromProfile: the plan just arrived from the profile, so there is nothing to send. */
+  save(fromProfile) {
+    if (!fromProfile) window.planSaved?.();
     try {
       localStorage.setItem('kalimera', JSON.stringify(S));
       return true;
@@ -203,6 +204,8 @@ const upgrade = (o) => {
   s.look = { ...LOOKS[0][2], ...(o?.look || LOOKS.find((l) => l[0] === o?.hue)?.[2]) };
   s.look.cats = { ...CATC, ...s.look.cats };
   s.voice = { ...VOICE0, ...o?.voice };
+  delete s.chats;
+  delete s.voice.read;
   delete s.hue;
   delete s.remind;
   return s;

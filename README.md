@@ -16,13 +16,14 @@ You can also double-click `index.html`. Your plan is stored per address, so stic
 | --- | --- |
 | Preset looks, wallpaper patterns, lettering | `js/look.js` |
 | Accents and voice choice | `js/voice.js` |
-| Coach replies | `js/coaches.js` |
+| Tips and their categories | `js/tips.js` |
 | What typed or spoken sentences do | `js/say.js` |
 | Saved data, repeats, `.ics` import | `js/planner.js` |
 | Page layouts, including Settings | `js/views.js` |
-| Pop-ups, coach chat, workout and breathing timers | `js/dialogs.js` |
+| Pop-ups, workout and breathing timers | `js/dialogs.js` |
 | Workout moves and medals | `js/workouts-medals.js` |
 | Button actions and start-up | `js/app.js` |
+| Google sign-in and sync between devices | `js/sync.js`, set up with `SYNC-SETUP.md` |
 | Spacing, sizes and shapes | `css/styles.css` |
 
 ## Put it online

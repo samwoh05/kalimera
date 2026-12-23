@@ -4,7 +4,7 @@ const TABS = [
   ['today', 'sunrise', 'Today'],
   ['calendar', 'calendar-days', 'Calendar'],
   ['goals', 'target', 'Goals'],
-  ['coaches', 'message-circle', 'Coaches'],
+  ['tips', 'lightbulb', 'Tips'],
   ['notes', 'list-checks', 'Notes'],
   ['settings', 'settings', 'Settings'],
 ];
@@ -53,8 +53,8 @@ const V = {
  ${ph?.low && !S.light[t] ? `<div class="card row"><span class="g"><h3>Cycle day ${ph.n}</h3><small>Estimated from what you logged: ${ph.name}.</small></span><button class="btn q" data-a="light">Make it lighter</button></div>` : ''}
  <section><div class="row"><h2 class="g">Your day</h2><button class="btn q" data-a="shift">${ic('clock')}Shift</button><button class="ib" data-a="new" data-d="${t}" aria-label="Add to today">${ic('plus')}</button></div>${plan(t)}</section></div>
  <div class="col">${gs ? `<section class="card"><small>Small step for “${esc(gs.g.title)}”</small><div class="row"><h3 class="g">${esc(gs.s.t)}</h3><button class="ck" data-a="step" data-id="${gs.g.id}" data-k="${gs.s.id}" aria-pressed="${!!gs.s.done}" aria-label="Step done"><i>${ic('check')}</i></button></div></section>` : ''}
- <section class="card"><div class="row" style="gap:18px"><svg viewBox="0 0 80 100" width="82" height="102" aria-hidden="true"><clipPath id="gl"><path d="M9 6h62l-7 86a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4z"/></clipPath><g clip-path="url(#gl)"><rect width="80" height="100" fill="var(--bg)"/><rect class="wat" y="${96 - 84 * fill}" width="80" height="100" fill="#48b1ec"/><rect class="wat" y="${96 - 84 * fill}" width="80" height="5" fill="#9bd8f8"/></g><path d="M9 6h62l-7 86a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4z" fill="none" stroke="var(--mut)" stroke-width="2.5"/><path d="M19 18l4 56" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/></svg><div class="g"><h2>Water</h2><p><span class="big">${w}</span> of ${S.waterGoal} glasses</p><div class="row wrap" style="margin-top:8px"><button class="btn" data-a="water" data-k="1">+ glass</button><button class="btn q" data-a="water" data-k="2">+ bottle</button></div></div></div><button class="mut" data-a="coach" data-id="food">Ask the food coach</button></section>
- <section class="card"><div class="row sp"><h2>Sleep</h2><span><span class="big" id="slv">${sl ?? '–'}</span> h</span></div><input type="range" id="sleep" min="3" max="12" step=".5" value="${sl ?? 7.5}" aria-label="Hours slept"><small>${avg(S.sleep) ? `7-day average ${avg(S.sleep)} h` : 'Drag to log last night'}</small> <button class="mut" data-a="coach" data-id="sleep" style="float:right">Ask the sleep coach</button></section>
+ <section class="card"><div class="row" style="gap:18px"><svg viewBox="0 0 80 100" width="82" height="102" aria-hidden="true"><clipPath id="gl"><path d="M9 6h62l-7 86a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4z"/></clipPath><g clip-path="url(#gl)"><rect width="80" height="100" fill="var(--bg)"/><rect class="wat" y="${96 - 84 * fill}" width="80" height="100" fill="#48b1ec"/><rect class="wat" y="${96 - 84 * fill}" width="80" height="5" fill="#9bd8f8"/></g><path d="M9 6h62l-7 86a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4z" fill="none" stroke="var(--mut)" stroke-width="2.5"/><path d="M19 18l4 56" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/></svg><div class="g"><h2>Water</h2><p><span class="big">${w}</span> of ${S.waterGoal} glasses</p><div class="row wrap" style="margin-top:8px"><button class="btn" data-a="water" data-k="1">+ glass</button><button class="btn q" data-a="water" data-k="2">+ bottle</button></div></div></div><button class="mut" data-a="tips" data-id="food">Tips for drinking more</button></section>
+ <section class="card"><div class="row sp"><h2>Sleep</h2><span><span class="big" id="slv">${sl ?? '–'}</span> h</span></div><input type="range" id="sleep" min="3" max="12" step=".5" value="${sl ?? 7.5}" aria-label="Hours slept"><small>${avg(S.sleep) ? `7-day average ${avg(S.sleep)} h` : 'Drag to log last night'}</small> <button class="mut" data-a="tips" data-id="sleep" style="float:right">Tips for better sleep</button></section>
  <section><div class="row"><h2 class="g">Habits</h2><button class="ib" data-a="habit" aria-label="Add a habit">${ic('plus')}</button></div>${S.habits.map((x) => `<div class="row" style="min-height:52px"><span class="g"><b style="font-weight:600">${esc(x.name)}</b><span class="week7" style="margin-top:5px" aria-label="Last 7 days">${[6, 5, 4, 3, 2, 1, 0].map((i) => `<i class="${x.done[add(t, -i)] ? 'on' : ''}"></i>`).join('')}</span></span><button class="ib mut" data-a="delhabit" data-id="${x.id}" aria-label="Remove ${esc(x.name)}">${ic('x')}</button><button class="ck" data-a="hab" data-id="${x.id}" aria-pressed="${!!x.done[t]}" aria-label="Done: ${esc(x.name)}"><i>${ic('check')}</i></button></div>`).join('') || '<p class="mut">No habits yet.</p>'}</section>
  ${ch
    .map((c) => {
@@ -185,8 +185,8 @@ const V = {
    }).join('');
  })()}</div><button class="btn q" data-a="medals">See all ${MD.length * 5}</button></section></div></div>`;
   },
-  coaches() {
-    return `<header class="top pad"><h1>Coaches</h1><p class="mut" style="max-width:56ch;margin-top:6px">Twelve coaches that read your plan and suggest a change. Nothing moves until you say yes.</p></header><div class="pad body"><div class="coaches">${C.map((c) => `<button data-a="coach" data-id="${c.id}" style="--c:${COL[c.id]}"><span class="av">${ic(c.icon)}</span><h3>${c.name}</h3><small>${c.about}</small></button>`).join('')}</div><small>Replies are built into the app and work offline. They are not a live AI, and not medical or money advice.</small></div>`;
+  tips() {
+    return `<header class="top pad"><h1>Tips</h1><p class="mut" style="margin-top:6px">Pick what’s getting in your way.</p><label class="say"><span class="vh">Search tips</span><input id="tipq" type="search" placeholder="Search, for example tired or focus" value="${esc(ui.tipq)}" autocomplete="off"></label></header><div class="pad body tips"><div class="cats" role="group" aria-label="Category">${TIPS.map((c) => `<button data-a="tips" data-id="${c.id}" aria-pressed="${!ui.tipq.trim() && c.id === ui.tipcat}" style="--c:${c.color}"><span class="av">${ic(c.icon)}</span>${c.name}</button>`).join('')}</div><div id="tiplist" class="tiplist" aria-live="polite">${tipResults()}</div><small>General tips, not medical or financial advice.</small></div>`;
   },
   notes() {
     const l = S.lists.find((l) => l.id === ui.list) || S.lists[0];
@@ -215,7 +215,8 @@ V.settings = () => {
       `<div class="row wrap">${o.map(([k, n]) => `<button class="chip" data-a="${a}" data-k="${k}" aria-pressed="${k === cur}">${n}</button>`).join('')}</div>`,
     sw = (l, p, top) =>
       `<span class="sw" style="background:${l.wall}"><i style="${esc(patCss(p, l))}"></i><b style="background:${l.acc}"></b>${top ? `<em style="background:${l.head}"></em>` : ''}</span>`;
-  return `<header class="top pad"><h1>Settings</h1><p class="mut" style="margin-top:6px">Changes show straight away and stay on this device.</p></header><div class="pad body two2"><div class="col">
+  return `<header class="top pad"><h1>Settings</h1><p class="mut" style="margin-top:6px">Changes show straight away.</p></header><div class="pad body two2"><div class="col">
+ <section class="st"><h2>Profile</h2>${window.profileBox ? profileBox() : ''}</section>
  <section class="st"><h2>Look</h2><div class="looks">${LOOKS.map(([k, n, l]) => `<button data-a="look" data-k="${k}" aria-pressed="${['acc', 'head', 'wall', 'pat', 'pc'].every((x) => l[x] === L[x])}">${sw(l, l.pat, true)}${n}</button>`).join('')}</div>${chips(
    'mode',
    [
@@ -247,10 +248,10 @@ V.settings = () => {
    'accent',
    Object.entries(ACCENTS).map(([k, [n]]) => [k, n]),
    vo.accent,
- )}<div id="vbox" class="st">${voiceBox()}</div>${rg('voice.rate', 'Speed', vo.rate, 0.7, 1.3, 0.05)}${tg('voice.read', 'Read coach replies aloud', vo.read)}${tg('voice.workout', 'Count out loud in workouts', vo.workout)}<button class="btn a" data-a="tryvoice">${ic('volume-2')}Hear the voice</button><small>The microphone listens for the same accent.</small></section>
+ )}${chips('sex', Object.entries(SEXES), vo.sex)}<div id="vbox" class="st">${voiceBox()}</div>${rg('voice.rate', 'Speed', vo.rate, 0.7, 1.3, 0.05)}${tg('voice.workout', 'Count out loud in workouts', vo.workout)}<button class="btn a" data-a="tryvoice">${ic('volume-2')}Hear the voice</button><small>The microphone listens for the same accent.</small></section>
  <section class="st"><h2>You</h2><label class="f">Name<input id="nm" data-c="name" value="${esc(S.name)}" autocomplete="given-name"></label><label class="f">Water goal, glasses a day<input id="wg" data-c="waterGoal" type="number" min="1" max="20" value="${S.waterGoal}" inputmode="numeric"></label><div class="row sp"><span><span class="big">${streak()}</span> day streak</span><button class="btn q" data-a="medals">Medals</button></div></section>
- <section class="st"><h2>Cycle</h2>${tg('cycle', 'Show my cycle in the plan', S.cycle.on)}${S.cycle.on ? `<div class="two"><label class="f">Last period began<input type="date" id="cs" data-c="cstart" value="${S.cycle.start}" max="${today()}"></label><label class="f">Usual length, days<input type="number" id="cl" data-c="clen" min="20" max="45" value="${S.cycle.len}"></label></div><small>An estimate from what you log. Not a medical device and not birth control.</small>` : ''}</section>
- <section class="st"><h2>Data</h2><small>Your plan is saved in this browser only. Clearing the browser’s data erases it, so keep a backup.</small><div class="row wrap"><button class="btn q" data-a="backup">Back up or restore</button><button class="btn q" data-a="sample">Load a sample</button><button class="btn q" data-a="reset">Erase my plan</button></div></section></div></div>`;
+ <section class="st"><h2>Cycle</h2>${tg('cycle', 'Show my cycle in the plan', S.cycle.on)}${S.cycle.on ? `<div class="two"><label class="f">Last period began<input type="date" id="cs" data-c="cstart" value="${S.cycle.start}" max="${today()}"></label><label class="f">Usual length, days<input type="number" id="cl" data-c="clen" min="20" max="45" value="${S.cycle.len}"></label></div><small>An estimate from what you log. Not a medical device and not birth control. Cycle entries stay on this device and are never sent to your profile.</small>` : ''}</section>
+ <section class="st"><h2>Data</h2><small>A backup is a copy you keep yourself. Without a profile, clearing the browser’s data erases your plan. Erasing here also erases it from your profile.</small><div class="row wrap"><button class="btn q" data-a="backup">Back up or restore</button><button class="btn q" data-a="sample">Load a sample</button><button class="btn q" data-a="reset">Erase my plan</button></div></section></div></div>`;
 };
 
 function render() {

@@ -171,17 +171,11 @@ const A = {
       ).join('')}</div>`,
     );
   },
-  coach: (b) => coach(b.dataset.id),
-  askc: (b) => {
-    const c = C.find((c) => c.id === b.dataset.id);
-    chat(c.id, c.q[b.dataset.k][0], +b.dataset.k);
+  tips: (b) => {
+    go({ tab: 'tips', tipcat: b.dataset.id, tipq: '' });
+    scrollTo(0, 0);
   },
-  yes: (b) => accept(b.dataset.id),
-  no: (b) => {
-    S.chats[b.dataset.id].push({ t: 'No problem. Nothing changed.' });
-    store.save();
-    coach(b.dataset.id);
-  },
+  tip: (b) => useTip(b.dataset.id, +b.dataset.i, +b.dataset.k),
   list: (b) => go({ list: b.dataset.id }),
   newlist: () => ask('New list', 'Name', 'list', 'Add'),
   note: (b) =>
@@ -226,6 +220,13 @@ const A = {
       S.voice.name = '';
     });
     speakText(ACCENTS[b.dataset.k][2]);
+  },
+  sex: (b) => {
+    act(() => {
+      S.voice.sex = b.dataset.k;
+      S.voice.name = '';
+    });
+    speakText(ACCENTS[S.voice.accent][2]);
   },
   tryvoice: () => {
     if (!speakText(ACCENTS[S.voice.accent][2])) toast('This browser has no voices to play');
@@ -313,10 +314,6 @@ document.addEventListener('submit', (e) => {
         });
         $('#note').focus();
       }
-    },
-    chat() {
-      const t = $('#chat').value.trim();
-      if (t) chat(f.dataset.id, t);
     },
     habit() {
       dlg.close();
@@ -436,6 +433,10 @@ document.addEventListener('submit', (e) => {
 document.addEventListener('input', (e) => {
   if (e.target.id === 'sleep') $('#slv').textContent = e.target.value;
   if (e.target.id === 'say') ui.say = e.target.value;
+  if (e.target.id === 'tipq') {
+    ui.tipq = e.target.value;
+    $('#tiplist').innerHTML = tipResults();
+  }
   const k = e.target.dataset.c;
   if (k?.startsWith('look.')) setLook(k.slice(5), e.target);
 });
@@ -463,7 +464,6 @@ document.addEventListener('change', (e) => {
     if (k === 'clen') S.cycle.len = Math.min(45, Math.max(20, +t.value || 28));
     if (k === 'voice.name') S.voice.name = t.value;
     if (k === 'voice.rate') S.voice.rate = +t.value;
-    if (k === 'voice.read') S.voice.read = t.checked;
     if (k === 'voice.workout') S.voice.workout = t.checked;
   });
   if (k.startsWith('voice.') && k !== 'voice.workout') speakText(ACCENTS[S.voice.accent][2]);

@@ -1,5 +1,5 @@
 // Lets the planner open without internet. It always tries the network first, so your edits show up.
-const CACHE = 'kalimera-1';
+const CACHE = 'kalimera-3';
 const FILES = [
   './',
   'index.html',
@@ -11,11 +11,13 @@ const FILES = [
   'js/look.js',
   'js/voice.js',
   'js/say.js',
-  'js/coaches.js',
+  'js/tips.js',
   'js/workouts-medals.js',
   'js/views.js',
   'js/dialogs.js',
   'js/app.js',
+  'js/firebase-config.js',
+  'js/sync.js',
 ];
 self.addEventListener('install', (e) =>
   e.waitUntil(

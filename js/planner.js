@@ -204,6 +204,7 @@ const upgrade = (o) => {
   s.look = { ...LOOKS[0][2], ...(o?.look || LOOKS.find((l) => l[0] === o?.hue)?.[2]) };
   s.look.cats = { ...CATC, ...s.look.cats };
   s.voice = { ...VOICE0, ...o?.voice };
+  if (!ACCENTS[s.voice.accent]) Object.assign(s.voice, { accent: 'gb', name: '' });
   delete s.chats;
   delete s.voice.read;
   delete s.hue;

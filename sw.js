@@ -1,5 +1,5 @@
 // Lets the planner open without internet. It always tries the network first, so your edits show up.
-const CACHE = 'kalimera-3';
+const CACHE = 'kalimera-4';
 const FILES = [
   './',
   'index.html',

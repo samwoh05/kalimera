@@ -252,12 +252,24 @@ const A = {
     toast('Copied');
     $('[data-a=copy]', dlg).textContent = 'Copied';
   },
+  totoday: () => {
+    dlg.close();
+    go({ tab: 'today' });
+    scrollTo(0, 0);
+  },
+  nowelcome: () => {
+    dlg.close();
+    act(() => {
+      S.welcome = false;
+    }, 'Off. You can turn it back on in Settings');
+  },
   sample: () => {
     delete dlg.dataset.lock;
     dlg.close();
     act(() => {
       const k = S;
       S = demo();
+      S.welcome = k.welcome;
       S.look = k.look;
       S.voice = k.voice;
       S.mode = k.mode;
@@ -272,6 +284,7 @@ const A = {
       const k = S;
       S = blank();
       S.ready = true;
+      S.welcome = k.welcome;
       S.look = k.look;
       S.voice = k.voice;
       S.mode = k.mode;
@@ -464,6 +477,7 @@ document.addEventListener('change', (e) => {
     if (k === 'clen') S.cycle.len = Math.min(45, Math.max(20, +t.value || 28));
     if (k === 'voice.name') S.voice.name = t.value;
     if (k === 'voice.rate') S.voice.rate = +t.value;
+    if (k === 'welcome') S.welcome = t.checked;
     if (k === 'voice.workout') S.voice.workout = t.checked;
   });
   if (k.startsWith('voice.') && k !== 'voice.workout') speakText(ACCENTS[S.voice.accent][2]);
@@ -499,13 +513,21 @@ const endSw = (ok) => {
 };
 document.addEventListener('pointerup', () => endSw(true));
 document.addEventListener('pointercancel', () => endSw(false));
-let seenDay = today();
+let seenDay = today(),
+  hidAt = 0;
 document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    hidAt = Date.now();
+    visit.save();
+    return;
+  }
   if (!document.hidden && seenDay !== today()) {
     seenDay = ui.day = today();
     render();
   }
+  maybeWelcome(hidAt && Date.now() - hidAt >= AWAY * 60000);
 });
+addEventListener('pagehide', () => visit.save());
 
 /* ---------- start ---------- */
 S = upgrade(store.load() || {});
@@ -517,5 +539,6 @@ addEventListener('popstate', () => {
 });
 render();
 if (!S.ready) quiz();
+maybeWelcome(visit.isNew());
 if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
   navigator.serviceWorker.register('sw.js').catch(() => {});

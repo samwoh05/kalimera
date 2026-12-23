@@ -49,6 +49,7 @@ const blank = () => ({
   look: { ...LOOKS[0][2] },
   voice: { ...VOICE0 },
   ready: false,
+  welcome: true,
   events: [],
   habits: [],
   water: {},

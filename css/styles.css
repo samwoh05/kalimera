@@ -883,6 +883,14 @@ textarea {
   .wat {
     transition: all 0.4s;
   }
+  .rise {
+    animation: rise 0.9s 0.1s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(56px);
+    }
+  }
   dialog[open] {
     animation: up 0.22s ease-out;
   }
@@ -1093,4 +1101,36 @@ section.st {
   .tiplist {
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
   }
+}
+
+/* Welcome back */
+.wb > svg {
+  display: block;
+  width: calc(100% + 40px);
+  height: 120px;
+  margin: -20px -20px 0;
+  background: linear-gradient(var(--s1), var(--s2));
+}
+.wb p {
+  margin: 6px 0 0;
+}
+.wb ul {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.wb li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+}
+.wb li time {
+  min-width: 66px;
+  color: var(--mut);
+}
+.wb li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }

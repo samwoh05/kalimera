@@ -21,6 +21,7 @@ You can also double-click `index.html`. Your plan is stored per address, so stic
 | Saved data, repeats, `.ics` import | `js/planner.js` |
 | Page layouts, including Settings | `js/views.js` |
 | Pop-ups, workout and breathing timers | `js/dialogs.js` |
+| Welcome back pop-up, and how long away counts as a return | `js/welcome.js` |
 | Workout moves and medals | `js/workouts-medals.js` |
 | Button actions and start-up | `js/app.js` |
 | Google sign-in and sync between devices | `js/sync.js`, set up with `SYNC-SETUP.md` |

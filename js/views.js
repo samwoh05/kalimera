@@ -251,10 +251,29 @@ V.settings = () => {
  )}${chips('sex', Object.entries(SEXES), vo.sex)}<div id="vbox" class="st">${voiceBox()}</div>${rg('voice.rate', 'Speed', vo.rate, 0.7, 1.3, 0.05)}${tg('voice.workout', 'Count out loud in workouts', vo.workout)}<button class="btn a" data-a="tryvoice">${ic('volume-2')}Hear the voice</button><small>The microphone listens for the same accent.</small></section>
  <section class="st"><h2>You</h2><label class="f">Name<input id="nm" data-c="name" value="${esc(S.name)}" autocomplete="given-name"></label><label class="f">Water goal, glasses a day<input id="wg" data-c="waterGoal" type="number" min="1" max="20" value="${S.waterGoal}" inputmode="numeric"></label><div class="row sp"><span><span class="big">${streak()}</span> day streak</span><button class="btn q" data-a="medals">Medals</button></div></section>
  <section class="st"><h2>Cycle</h2>${tg('cycle', 'Show my cycle in the plan', S.cycle.on)}${S.cycle.on ? `<div class="two"><label class="f">Last period began<input type="date" id="cs" data-c="cstart" value="${S.cycle.start}" max="${today()}"></label><label class="f">Usual length, days<input type="number" id="cl" data-c="clen" min="20" max="45" value="${S.cycle.len}"></label></div><small>An estimate from what you log. Not a medical device and not birth control. Cycle entries stay on this device and are never sent to your profile.</small>` : ''}</section>
- <section class="st"><h2>Data</h2><small>A backup is a copy you keep yourself. Without a profile, clearing the browser’s data erases your plan. Erasing here also erases it from your profile.</small><div class="row wrap"><button class="btn q" data-a="backup">Back up or restore</button><button class="btn q" data-a="sample">Load a sample</button><button class="btn q" data-a="reset">Erase my plan</button></div></section></div></div>`;
+ <section class="st"><h2>Data</h2><small>A backup is a copy you keep yourself. Without a profile, clearing the browser’s data erases your plan. Erasing here also erases it from your profile.</small><div class="row wrap"><button class="btn q" data-a="backup">Back up or restore</button><button class="btn q" data-a="sample">Load a sample</button><button class="btn q" data-a="reset">Erase my plan</button></div><a href="sitemap.html" class="mut">Site map</a></section></div></div>`;
 };
 
+/* Each section has its own address, such as #calendar or #tips-sleep, so it can be linked and the Back button works. */
+const hashOf = () => (ui.tab === 'today' ? '' : ui.tab === 'tips' ? `tips-${ui.tipcat}` : ui.tab);
+function readHash() {
+  const [tab, cat] = location.hash.slice(1).split('-');
+  ui.tab = Object.hasOwn(V, tab) ? tab : 'today';
+  if (tab === 'tips' && TIPS.some((c) => c.id === cat)) {
+    ui.tipcat = cat;
+    ui.tipq = '';
+  }
+}
+function writeHash() {
+  const h = hashOf();
+  if (location.hash.slice(1) === h) return;
+  try {
+    history.pushState(null, '', h ? '#' + h : location.pathname + location.search);
+  } catch {}
+}
+
 function render() {
+  writeHash();
   const f = document.activeElement,
     k = f?.dataset?.a && !f.closest('dialog') ? JSON.stringify(f.dataset) : null,
     sc = [...document.querySelectorAll('main .scroll')].map((x) => x.scrollLeft);

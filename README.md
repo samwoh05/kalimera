@@ -25,6 +25,11 @@ You can also double-click `index.html`. Your plan is stored per address, so stic
 | Button actions and start-up | `js/app.js` |
 | Google sign-in and sync between devices | `js/sync.js`, set up with `SYNC-SETUP.md` |
 | Spacing, sizes and shapes | `css/styles.css` |
+| Missing-page screen | `404.html` |
+| Site map for people and for search engines | `sitemap.html`, `sitemap.xml` |
+| Link preview | the `og:` lines in `index.html` and `assets/share.jpg` |
+
+If the site moves to another address, replace `samwoh05.github.io/kalimera` in `index.html`, `sitemap.html` and `sitemap.xml`, and `/kalimera/` in `404.html`.
 
 ## Put it online
 GitHub Pages serves the `main` branch, so each push to `main` updates the live site within a few minutes.

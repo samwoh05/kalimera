@@ -509,6 +509,12 @@ document.addEventListener('visibilitychange', () => {
 
 /* ---------- start ---------- */
 S = upgrade(store.load() || {});
+readHash();
+addEventListener('popstate', () => {
+  readHash();
+  render();
+  scrollTo(0, 0);
+});
 render();
 if (!S.ready) quiz();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http'))

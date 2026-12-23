@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- For search engines. They ignore anything after a #, so the planner's sections are listed in sitemap.html instead. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://samwoh05.github.io/kalimera/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://samwoh05.github.io/kalimera/sitemap.html</loc><lastmod>2026-12-23</lastmod></url>
+</urlset>

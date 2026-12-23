@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page not found | Kaliméra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/kalimera/assets/icon-192.png">
+<link rel="stylesheet" href="/kalimera/css/page.css">
+</head>
+<!-- GitHub Pages shows this for any missing address, at any depth, so every link here starts with /kalimera/ -->
+<body class="lost">
+<header><a class="brand" href="/kalimera/">Kaliméra</a></header>
+<main>
+<h1>This page isn’t here</h1>
+<p>Error 404. The link may be old or mistyped. Your plan is safe.</p>
+<div class="row"><a class="btn" id="go" href="/kalimera/">Open my planner</a><a class="btn q" href="/kalimera/sitemap.html">See all pages</a></div>
+</main>
+<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="600" cy="300" r="170" fill="#ffc93c"/>
+<path d="M0 300q300-90 600 0t600 0v120H0z" fill="light-dark(#fff,#1d3a63)"/>
+<path d="M0 350q300-70 600 0t600 0v70H0z" fill="light-dark(#d6eefc,#0d1626)"/>
+<path transform="translate(-60)" d="M690 96q42-40 84 9 42-49 84-9-45-12-84 40-39-52-84-40z" fill="light-dark(#14253d,#eef4fb)"/>
+<path transform="translate(-60)" d="M660 150q-70 60-150 40t-60-70 60-10-30 90-190 40" fill="none" stroke="light-dark(#14253d,#eef4fb)" stroke-width="3" stroke-dasharray="3 13" stroke-linecap="round" opacity=".6"/>
+</svg>
+<script>
+// Someone typed /kalimera/tips instead of /kalimera/#tips: point the button at the right section.
+const names = { calendar: 'Calendar', goals: 'Goals', tips: 'Tips', notes: 'Notes', settings: 'Settings' };
+const word = location.pathname.toLowerCase().split('/').filter(Boolean).pop()?.replace('.html', '');
+if (Object.hasOwn(names, word)) {
+  const go = document.getElementById('go');
+  go.href = '/kalimera/#' + word;
+  go.textContent = 'Open ' + names[word];
+}
+</script>
+</body>
+</html>
